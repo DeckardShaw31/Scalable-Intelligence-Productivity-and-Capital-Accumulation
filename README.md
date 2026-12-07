@@ -124,6 +124,23 @@ python scripts/escape_scaling.py
   - Distribution-sensitive saving: escape for every transfer rate $\tau \in \{0, 0.3, 0.6, 0.9, 1\}$, and equal-propensity escape dates identical across transfer rates (Proposition 10, Table 3).
   - Essential input in compute services, $\Phi(X,E) = [X^{-1} + E^{-1}]^{-1}$ with $E_0 = 50$, $n_E = 0$: the strong-feedback path stays finite through year 3,000 with capability growth below $\phi\bar n/(-\eta)$ when $q = 1$, and escapes when $q = 0.2$ (Corollary 1).
 
+### 7. The Cobb–Douglas Case (Section 4.3, Remark 5, Appendices A.3 and B.7)
+
+```bash
+python scripts/cobb_douglas_escape.py
+```
+
+- **Requirements**: NumPy and SciPy (imports parameters from `simulate_regimes.py`).
+- **Outputs**: `data/cobb_douglas_summary.csv` (8 rows) and a printed summary.
+- **Methodology**:
+  - Sets $\sigma = 1$, so that $N = L_Y^{\omega} M^{1-\omega}$, and integrates the full fixed-saving system in logarithms for the weak and strong research specifications of Figure 2.
+  - Congestion exponents: $q \in \{1, 0\}$ with weak feedback, where the threshold $\lambda + \phi/\omega - 1$ equals $-0.388$; $q \in \{1, 0.85, 0.80, 0.75, 0.70, 0.50\}$ with strong feedback, where it equals $0.777$. This includes values within 0.03 of the threshold on either side.
+  - A path counts as escaping when capability growth exceeds 200% a year; otherwise it is followed to year 8,000.
+  - Tolerances: relative $10^{-9}$, absolute $10^{-11}$.
+- **Assertions** (the script fails loudly if any check is violated):
+  - Paths with $\hat q > \lambda + \phi/\omega - 1$ do not escape, and their capability growth matches $\phi n / (1 + \hat q - \lambda - \phi/\omega)$ to a relative tolerance of $10^{-3}$.
+  - Paths with $\hat q < \lambda + \phi/\omega - 1$ escape in finite time.
+
 ---
 
 ## Data Dictionaries
@@ -190,12 +207,28 @@ One row per checked case (Figure 2 scenarios, Table 3 transfer rates, and the Co
 | `capability_growth_year_3000` | Capability growth $g_A$ at year 3,000 (essential-input case) | **Fraction per year** |
 | `capability_growth_bound` | Corollary 1 bound $\phi\bar n/(-\eta)$ | **Fraction per year** |
 
+### 4. `data/cobb_douglas_summary.csv`
+
+One row per checked case of the Cobb–Douglas remark. Cells are empty where a column does not apply to a case.
+
+| Column | Description | Format / Units |
+| :--- | :--- | :--- |
+| `research` | Research specification (`weak feedback` or `strong feedback`) | Text string |
+| `q` | Congestion exponent $q$ | Float |
+| `threshold` | Escape threshold $\lambda + \phi/\omega - 1$ | Float |
+| `predicted_escape` | Whether the remark predicts finite-time escape | `True` / `False` |
+| `escaped` | Whether the simulated path escaped | `True` / `False` |
+| `escape_year` | First date at which capability growth exceeds 200% a year | Model years |
+| `g_a_final` | Simulated capability growth at year 8,000 (paths without escape) | **Fraction per year** |
+| `g_a_predicted` | Analytical $\phi n / (1 + \hat q - \lambda - \phi/\omega)$ | **Fraction per year** |
+
 ---
 
 ## Repository Structure
 
 ```text
 ├── data/
+│   ├── cobb_douglas_summary.csv            # Cobb–Douglas threshold and growth-rate checks (8 rows)
 │   ├── distribution_feedback_paths.csv     # Generated simulation paths (4 scenarios, 6,404 rows)
 │   ├── escape_scaling_summary.csv          # Scaling, escape-timing, and Corollary 1 checks (16 rows)
 │   ├── feedback_robustness_summary.csv     # Terminal transition outcomes for Table 2 (16 rows)
@@ -208,6 +241,7 @@ One row per checked case (Figure 2 scenarios, Table 3 transfer rates, and the Co
 │   └── distribution-feedback.png (.pdf)     # Figure 4: Distribution and saving feedback paths
 ├── scripts/
 │   ├── build_stylized_facts.py              # Generates Figure 1 from reported scaling data
+│   ├── cobb_douglas_escape.py               # Checks the Cobb–Douglas case (Remark 5)
 │   ├── distribution_feedback.py             # Simulates distribution feedback, verifies tolerances, generates Figure 4 & CSV
 │   ├── escape_scaling.py                    # Checks Proposition 6, Corollary 1, Proposition 10; Table 3
 │   ├── feedback_robustness.py               # Reproduces Table 2 transition robustness summary & checks
@@ -230,3 +264,4 @@ One row per checked case (Figure 2 scenarios, Table 3 transfer rates, and the Co
 6. **Equal-propensity invariance**: Redistribution across transfer rates produces identical aggregate paths when $s_W = s_O$ (verified to relative error $< 10^{-8}$).
 7. **Limiting analytical checks**: Complementary bottleneck steady-state ratios and large-stock policy threshold directions match analytical formulas.
 8. **Scaling and escape checks** (`scripts/escape_scaling.py`): derived exponents, capital-ratio limits, capability-growth coefficients, escape-timing ratios, and the Corollary 1 cases match their analytical predictions (see Section 6 of the replication instructions).
+9. **Cobb–Douglas checks** (`scripts/cobb_douglas_escape.py`): escape occurs exactly below the threshold $\lambda + \phi/\omega - 1$, and above it capability growth matches the analytical rate (see Section 7 of the replication instructions).
