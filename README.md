@@ -2,7 +2,7 @@
 
 Replication package and simulation code for the paper:
 
-> *"Scalable Intelligence, Productivity, and Capital Accumulation."*  
+> **Nguyễn, N. T.** *"Scalable Intelligence, Productivity, and Capital Accumulation."*  
 > *Accepted for publication in Economics of Innovation and New Technology, December 2026.*
 
 ---
