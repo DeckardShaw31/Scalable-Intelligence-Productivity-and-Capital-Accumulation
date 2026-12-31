@@ -10,7 +10,7 @@ logarithms so that paths can be followed close to finite-time escape.  It checks
     and the asymptotic capability-growth coefficient under substitution;
   * the complementary-case exponent mu_c = -eta / phi and growth rate
     phi * n / (-eta), with eta = lambda + phi - 1 - q_hat;
-  * escape dates for the Figure 1 scenarios and, under distribution-sensitive
+  * escape dates for the Figure 2 scenarios and, under distribution-sensitive
     saving, for alternative transfer rates.
 
 Outputs are written to data/escape_scaling_summary.csv.  They are synthetic
@@ -133,7 +133,7 @@ def local_elasticity(sol, rhs_s, s):
 
 def main():
     rows = []
-    print("Figure 1 scenarios under fixed saving")
+    print("Figure 2 scenarios under fixed saving")
     for name, overrides in SCENARIOS.items():
         par = COMMON | overrides
         eta = par["lam"] + par["phi"] - 1.0 - q_hat(par)

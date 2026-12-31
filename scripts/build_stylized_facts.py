@@ -41,7 +41,7 @@ def main():
     )
     ax.set_yticks(order, data["metric"])
     ax.set_xlabel("Reported annual multiplication factor")
-    ax.set_xlim(0.0, 5.6)
+    ax.set_xlim(0.0, 6.8)
     ax.grid(axis="x", alpha=0.25)
     ax.set_axisbelow(True)
 
